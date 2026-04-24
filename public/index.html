@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFHL — Node Hierarchy Analyzer</title>
+  <meta name="description" content="REST API frontend for analysing hierarchical node relationships" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ───── Animated background blobs ───── -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main id="app">
+    <!-- ───── Header ───── -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <h1>BFHL <span class="accent">Node Analyzer</span></h1>
+      </div>
+      <p class="subtitle">Parse hierarchical relationships &amp; visualise tree structures in real-time</p>
+    </header>
+
+    <!-- ───── Input Card ───── -->
+    <section class="glass-card input-card" id="inputCard">
+      <h2 class="card-title">Enter Node Edges</h2>
+      <p class="card-desc">Type edges like <code>A-&gt;B</code> separated by commas, or paste a JSON array.</p>
+
+      <div class="input-group">
+        <textarea id="nodeInput" rows="4" placeholder='e.g.  A->B, A->C, B->D, C->E, E->F, X->Y, Y->Z, Z->X'></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button id="submitBtn" class="btn-primary" type="button">
+          <span class="btn-text">Analyze</span>
+          <span class="btn-loader" hidden></span>
+        </button>
+        <button id="clearBtn" class="btn-ghost" type="button">Clear</button>
+        <button id="exampleBtn" class="btn-ghost" type="button">Load Example</button>
+      </div>
+      <p id="errorMsg" class="error-msg" hidden></p>
+    </section>
+
+    <!-- ───── Results ───── -->
+    <section id="results" class="results" hidden>
+      <!-- Summary strip -->
+      <div class="summary-strip glass-card" id="summaryStrip"></div>
+
+      <!-- Hierarchies -->
+      <div class="hierarchies" id="hierarchies"></div>
+
+      <!-- Invalid & Duplicates -->
+      <div class="bottom-row">
+        <div class="glass-card info-card" id="invalidCard"></div>
+        <div class="glass-card info-card" id="duplicateCard"></div>
+      </div>
+
+      <!-- Raw JSON toggle -->
+      <details class="glass-card raw-json-card">
+        <summary class="raw-toggle">View Raw JSON Response</summary>
+        <pre id="rawJson" class="raw-json"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
