@@ -121,9 +121,9 @@ function processData(data) {
   }
 
   return {
-    user_id: 'johndoe_17091999',
-    email_id: 'john.doe@college.edu',
-    college_roll_number: '21CS1001',
+    user_id: 'shabeeliqbalth_01052004',
+    email_id: 'shabeeliqbal0@gmail.com',
+    college_roll_number: 'RA2311026010924',
     hierarchies,
     invalid_entries: invalidEntries,
     duplicate_edges: [...duplicateEdgesSet],
